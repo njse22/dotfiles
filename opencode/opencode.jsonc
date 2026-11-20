@@ -3,7 +3,7 @@
 	"plugins": [
 		"superpowers@git+https://github.com/obra/superpowers.git",
 		"@dietrichgebert/ponytail",
-		"egm@git+https://github.com/google/elephant-goldfish-model"
+		// "egm@git+https://github.com/google/elephant-goldfish-model" -- Acually not supported by OpenCode
 	],
 	"formatter": true,
 	"permissions": [
@@ -114,9 +114,9 @@
 					"@playwright/mcp@latest"
 				]
 			},
-			// "GoogleWorkspace": {
-			// 	"type": "remote",
-			// 	"url": "https://github.com/gemini-cli-extensions/workspace"
+			// "google-workspace": {
+			// 	"type": "local",
+			// 	"command": [ "node",  "/home/njse22/.config/opencode/mcp-servers/workspace/build/index.js"]
 			// },
 		}
 	}

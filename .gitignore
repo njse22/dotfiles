@@ -71,5 +71,8 @@ zsdoc/data
 /tests/_output/*
 !/tests/_output/.gitkeep
 
+# Vendored third-party MCP servers (own .git, node_modules, build output)
+opencode/mcp-servers/
+
 # End of https://www.toptal.com/developers/gitignore/api/vim,linux,zsh
 
