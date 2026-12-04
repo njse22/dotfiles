@@ -74,5 +74,11 @@ zsdoc/data
 # Vendored third-party MCP servers (own .git, node_modules, build output)
 opencode/mcp-servers/
 
+# Skill evaluator runs and Python bytecode (generated, not skills)
+opencode/skills/**/skillevaluator-output-*
+opencode/skills/**/.skillevaluator-generated-output
+opencode/skills/**/BENCHMARK.md
+opencode/skills/**/__pycache__/
+
 # End of https://www.toptal.com/developers/gitignore/api/vim,linux,zsh
 

@@ -12,9 +12,11 @@ license: MIT
 - A scraper that keeps breaking
 
 ## Before scraping
-1. Look for an official API, RSS/Atom feed, sitemap, or data export.
-2. Check the site's terms and `robots.txt`; respect them. Don't scrape personal data or content behind logins without permission.
-3. Open DevTools → Network: many "dynamic" pages load JSON from an endpoint you can call directly.
+1. Use the virtual python environment /home/njse22/.venv/ai `source /home/njse22/.venv/ai/bin/activate`
+2. Install any dependency you need
+3. Look for an official API, RSS/Atom feed, sitemap, or data export.
+4. Check the site's terms and `robots.txt`; respect them. Don't scrape personal data or content behind logins without permission.
+5. Open DevTools → Network: many "dynamic" pages load JSON from an endpoint you can call directly.
 
 ## Static HTML
 ```python

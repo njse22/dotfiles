@@ -1,0 +1,98 @@
+\mode<presentation>
+
+\newif\ifbeamer@cleandeck@cover
+\beamer@cleandeck@coverfalse
+
+\newlength{\titlelf}
+\setlength{\titlelf}{-9pt}
+
+% La paleta debe existir antes de cargar el colortheme.
+\input{palette}
+
+\usefonttheme{cleandeck}
+\usecolortheme{cleandeck}
+\useinnertheme{cleandeck}
+\useoutertheme{cleandeck}
+
+% Las rutas de logos e imágenes se configuran en assets.tex.
+\input{assets}
+
+\newcommand{\backcover}{
+  \beamer@cleandeck@covertrue
+  {
+    \setbeamercolor{background canvas}{bg=primary}
+    \frame{
+        \begin{tikzpicture}[remember picture, overlay]
+          % Logo en la esquina superior izquierda
+          \node[anchor=north west, xshift=-0.25cm, yshift=0.0cm]
+            at (current page.north west) {
+              \includegraphics[width=4cm]{\logowhite}
+            };
+            \fill[color=secondary] (3, 0.5) rectangle(\paperwidth, -1.2);
+            \fill[color=accent] (2, 0.0) rectangle(\paperwidth, -1.3);
+
+             % Texto dentro del rectángulo
+          \node[anchor=west, xshift=3.2cm, yshift=-0.65cm, text=white] {
+            \Huge\bfseries \backcovertext
+          };
+
+        \end{tikzpicture}
+    }
+  }
+  \beamer@cleandeck@coverfalse
+}
+
+
+\newcommand{\framecard}[2]{
+    {\setbeamercolor{background canvas}{bg=#1}%
+      \begin{frame}[plain]%
+        \vfill%
+        \begin{center}%
+          {\color{white}\Huge\sffamily\textsf{%
+            {#2}%
+          }}%
+        \end{center}%
+        \vfill%
+      \end{frame}%
+  }
+}
+
+\newcommand{\framecardlogo}[2]{
+    {\setbeamercolor{background canvas}{bg=#1}%
+      \begin{frame}[plain]%
+
+        \begin{tikzpicture}[remember picture, overlay]
+          \node[anchor=north west, xshift=-0.25cm, yshift=0.0cm]
+            at (current page.north west) {
+              \includegraphics[width=4cm]{\logowhite}
+            };
+        \end{tikzpicture}
+
+        \vfill%
+        \begin{center}%
+          {\color{white}\Huge\sffamily\textsf{%
+            {#2}%
+          }}%
+        \end{center}%
+        \vfill%
+      \end{frame}%
+  }
+}
+
+
+\newcommand{\frameimage}[3]{
+    \begin{frame}[plain]
+        \begin{tikzpicture}[remember picture,overlay]
+            \node[at=(current page.center),inner sep=0] (bg) {
+                \includegraphics[width=\paperwidth,height=\paperheight]{#2}
+            };
+            \fill[fill=#1,opacity=0.75] (current page.south west) rectangle (current page.north east);
+            \node[at=(current page.center)] {
+                \color{white}\Huge\sffamily\textsf{#3}
+            };
+        \end{tikzpicture}
+    \end{frame}
+}
+
+\mode
+<all>

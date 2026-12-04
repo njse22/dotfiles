@@ -1,0 +1,33 @@
+\mode<presentation>
+
+% Los colores viven en palette.tex; aquí solo se asignan a Beamer.
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{footline}{use=structure,
+                          fg=structure.fg!10!white,
+                          bg=structure.fg}
+
+%% Blocks
+\setbeamercolor{block title}{fg=white, bg=accent}
+\setbeamercolor{block body}{fg=ink, bg=accent!10}
+
+\setbeamercolor*{block title example}{fg=white, bg=success}
+\setbeamercolor*{block body example}{fg=ink, bg=success!10}
+
+\setbeamercolor*{block title alerted}{fg=white, bg=warning}
+\setbeamercolor*{block body alerted}{fg=ink, bg=warning!10}
+
+%% Items
+\setbeamercolor{itemize subitem}{fg=accent}
+\setbeamercolor{itemize subsubitem}{fg=success}
+
+\lstset{
+    tabsize=2,
+    basicstyle=\footnotesize\ttfamily,
+    commentstyle=\color{success!70!ink},
+    keywordstyle=\color{accent!70!ink},
+    stringstyle=\color{warning!70!ink}
+    %showstringspaces=false
+    }
+
+\mode
+<all>

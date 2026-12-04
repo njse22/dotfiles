@@ -1,0 +1,151 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{textpos} % package for the positioning
+\usepackage{graphicx}
+
+
+% La paleta se edita en palette.tex y los logos en assets.tex.
+\usetheme{cleandeck}
+
+\author{Nombre Apellido}
+\title{Título}
+\subtitle{Sub Título}
+
+\begin{document}
+
+{
+% Change image, or delete this line to remove background image
+%\usebackgroundtemplate{ \parbox[b][\paperheight][b]{\paperwidth}{\centering\includegraphics[width=\paperwidth]{\coverimage}}}
+%\setbeamercolor{background canvas}{bg=surface}  % make background gray
+
+\begin{frame}[noframenumbering]
+
+    \setbeamercolor{title}{fg=white}
+    %\setbeamercolor{author}{fg=surface}
+
+    \titlepage
+
+    \begin{textblock*}{4cm}(-1cm,-5.5cm)
+        \includegraphics[width=4cm]{\logotitle}
+    \end{textblock*}
+
+\end{frame}
+}
+
+\frame{\tableofcontents}
+
+
+\section{Items}
+\begin{frame}{Items}
+
+\begin{itemize}
+    \item Item 1
+    \item Item 2
+    \begin{itemize}
+        \item Sub Item 1
+        \item Sub Item 2
+        \begin{itemize}
+            \item Sub Sub Item 1
+            \item Sub Sub Item 2
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Double Column List}
+
+\begin{minipage}{0.48\textwidth}
+        \begin{flushleft}
+            \includegraphics[width=\linewidth]{\coverimage}
+        \end{flushleft}
+    \end{minipage}
+%\hfill % Espacio flexible entre las minipáginas
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright}
+        \begin{center}
+            \textbf{Características}
+        \end{center}
+        {\small
+        \begin{itemize}
+            {\normalsize
+            \item item 1
+            \item item 2
+            \item item 3
+            }
+        \end{itemize}
+        }
+        \end{flushright}
+\end{minipage}
+
+\end{frame}
+
+\section{Enlaces}
+\begin{frame}{Enlaces}
+    \href{https://example.com}{Enlace}
+\end{frame}
+
+\section{Bloques}
+\begin{frame}{Bloques}
+
+\begin{block}{Observation 1}
+Simmons Hall is composed of metal and concrete.
+\end{block}
+
+\begin{exampleblock}{Observation 2}
+Simmons Dormitory is composed of brick.
+\end{exampleblock}
+
+\begin{alertblock}{Conclusion}
+Simmons Hall $\not=$ Simmons Dormitory.
+\end{alertblock}
+
+\end{frame}
+
+\section{Ecuaciones}
+\begin{frame}{Cálculo de IOPS}
+
+\[
+IOPS = 1 / (avgLatency + avgSeek)   [1/s]
+\]
+ \[
+     IOPS = 1/(0.00416 + 0.00416)
+.\]
+\[
+IOPS = 120.1923
+.\]
+\end{frame}
+
+\defverbatim[colored]\netplanstatic{
+\begin{lstlisting}[language=java,tabsize=2]
+import java.util.*;
+
+public class Main {
+    public static void main(String [] args){
+        System.out.println("Hello World");
+    }
+}
+\end{lstlisting}}
+
+\section{Código}
+\begin{frame}{Static config}
+    \netplanstatic
+\end{frame}
+
+
+\section{Tarjetas}
+\framecard{primary}{Primary}
+\framecardlogo{primary}{Primary con logo}
+\frameimage{primary}{\coverimage}{Primary con imagen}
+\framecard{secondary}{Secondary}
+\framecard{success}{Success}
+\framecard{warning}{Warning}
+\framecard{accent}{Accent}
+
+\section{Agradecimiento}
+\backcover
+\end{document}

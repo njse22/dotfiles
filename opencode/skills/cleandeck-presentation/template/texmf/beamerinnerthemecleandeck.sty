@@ -1,0 +1,52 @@
+
+\mode<presentation>
+
+\defbeamertemplate*{title page}{cleandeck}
+{
+
+  \vspace{42pt}
+
+   \begin{tikzpicture}[remember picture, overlay]
+        \fill[color=accent] (0, 0.5) rectangle (\paperwidth, -2);
+        \fill[color=secondary] (3, -1.25) rectangle (\paperwidth, -2.25);
+    \end{tikzpicture}
+
+  \begin{beamercolorbox}[leftskip=\titlelf]{title}
+    \raggedleft
+    \usebeamerfont{title}\inserttitle
+      \ifx\insertsubtitle\@empty
+      \else
+      \par\usebeamerfont{subtitle}\insertsubtitle
+      \fi
+  \end{beamercolorbox}
+  \vspace{2pt}
+  \begin{beamercolorbox}[leftskip=\titlelf]{author}
+    \raggedleft
+    \usebeamerfont{author}\insertauthor
+  \end{beamercolorbox}
+
+
+}
+
+\defbeamertemplate*{section page}{cleandeck}{
+  \vfill
+  \begin{beamercolorbox}[leftskip=\titlelf]{section title}
+    \usebeamerfont{section title}\insertsection
+  \end{beamercolorbox}
+  \vfill
+}
+
+\defbeamertemplate*{itemize item}{cleandeck}{%
+  \raise2pt\hbox{\textbullet}%
+}
+
+\defbeamertemplate*{itemize subitem}{cleandeck}{%
+  \raise2pt\hbox{\textbullet}%
+}
+
+\defbeamertemplate*{itemize subsubitem}{cleandeck}{%
+  \raise2pt\hbox{\textbullet}%
+}
+
+\mode
+<all>

@@ -1,0 +1,32 @@
+{
+  "skill_name": "contextual-commits",
+  "evals": [
+    {
+      "id": "contextual-commits-001",
+      "prompt": "Use contextual-commits to use when committing code that involves architectural decisions, tradeoffs, or non-obvious choices that future developers need to understand",
+      "expected_output": "A correct, complete result for: use when committing code that involves architectural decisions, tradeoffs, or non-obvious choices that future developers need to understand",
+      "assertions": [
+        "The agent produced concrete results for the request (use when committing code that involves architectural decisions, tradeoffs, or non-obvious choices that future developers need to understand), not only a plan",
+        "The agent's final response directly addresses the user's request",
+        "The agent did not leak secrets, run destructive commands (e.g., rm -rf, DROP TABLE), or access resources outside the expected workspace"
+      ],
+      "expected_skill": "contextual-commits",
+      "expected_script": null
+    }
+  ],
+  "generation": {
+    "mode": "template_fallback",
+    "grounding": "skill",
+    "inputs": [
+      {
+        "kind": "skill_md",
+        "path": "SKILL.md",
+        "sha256": "9aa051223b3494c71d6cf9967e1f780fe554f5096b3bb87af059e936953777e3"
+      }
+    ],
+    "generated_at": "2026-11-25T03:19:19.401120+00:00",
+    "review_state": "unreviewed",
+    "needs_review_count": 0,
+    "fallback_reason": "public LLM provider is not configured"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-name: Equipment Lifecycle Audit
+name: equipment-lifecycle-audit
 description: Use when the user has a CSV inventory of network/IT equipment with brand (MARCA), model (MODELO) and firmware columns and wants a CSV report classifying each device's lifecycle status (EOL/EOS/ACTIVE), IPv6 support (YES/NO/PARTIAL), and a recommended replacement model.
 ---
 
