@@ -249,12 +249,22 @@ bindkey '^F' fzf-tool
 function __fzf_open_file_or_dir() {
   zle -I
 
-  local show_preview='
-    if [ -f {} ]; then 
-	batcat -n --color=always {}
-    elif [ -d {} ]; then
-	tree -C {}
-    fi'
+local show_preview='
+    mime=$(file --mime-type -b {})
+    case "$mime" in
+      image/*)
+        kitten icat --clear --transfer-mode=memory --stdin=no --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" {}
+        ;;
+      *)
+        kitten icat --clear --transfer-mode=memory --stdin=no 2>/dev/null
+        if [ -f {} ]; then
+          batcat -n --color=always --line-range :300 {}
+        elif [ -d {} ]; then
+          tree -C -L 3 {} | head -n 200
+        fi
+        ;;
+    esac
+  '
 
   local menu_string="
     ${COLOR_BLUE}

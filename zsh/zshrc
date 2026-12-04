@@ -179,3 +179,4 @@ export PATH=/home/njse22/.opencode/bin:$PATH
 
 # Added by Antigravity CLI installer
 export PATH="/home/njse22/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"

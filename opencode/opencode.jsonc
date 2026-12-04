@@ -2,8 +2,7 @@
 	"$schema": "https://opencode.ai/config.json",
 	"plugins": [
 		"superpowers@git+https://github.com/obra/superpowers.git",
-		"@dietrichgebert/ponytail",
-		// "egm@git+https://github.com/google/elephant-goldfish-model" -- Acually not supported by OpenCode
+		"@dietrichgebert/ponytail"
 	],
 	"formatter": true,
 	"permissions": [
@@ -114,10 +113,6 @@
 					"@playwright/mcp@latest"
 				]
 			},
-			// "google-workspace": {
-			// 	"type": "local",
-			// 	"command": [ "node",  "/home/njse22/.config/opencode/mcp-servers/workspace/build/index.js"]
-			// },
 		}
 	}
 }
