@@ -180,8 +180,9 @@ Tres zonas en un flex columna:
    con `position = "relative"` + `absolute, top = 0, left = 2`, en
    `MochiAccent` cuando el foco está en la lista): grupos no seleccionables
    (`▾ Recientes`, `▾ produccion`, `▾ ssh config`) y filas de host. Cada fila:
-   `▎` de selección + punto de estado (`●` ok / `○` pending / `✗` fail, en
-   `MochiOk`/`MochiFaint`/`MochiErr`) + alias (`MochiStrong`) + `host:puerto`
+   `▎` de selección + punto de estado (`●` ok / `○` pending / `◐` proxy /
+   `✗` fail, en `MochiOk`/`MochiFaint`/`MochiMuted`/`MochiErr`) + alias
+   (`MochiStrong`) + `host:puerto`
    y usuario (`MochiMuted`, con `nowrap`/`text_overflow = "…"`) + badges
    (`tmux` en `MochiInfoBadge`, `tun` en `MochiWarnBadge`). Offset de scroll
    como señal; solo se renderizan las filas que entran.
