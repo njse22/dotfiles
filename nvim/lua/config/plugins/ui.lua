@@ -122,5 +122,13 @@ return {
 
 	    require('nvim-highlight-colors').setup({})
 	end
+    },
+
+    {
+      "kawre/mochi.nvim",
+      version = "*", -- releases, which come with a built engine
+      priority = 1000,
+      lazy = false,
     }
+
 }

@@ -35,15 +35,14 @@ Runtime 0.50 deprecates the top-level `SamplerV2`/`EstimatorV2` implementations.
 Create an isolated environment and install only the components needed:
 
 ```bash
-uv venv --python 3.13
-source .venv/bin/activate
+source  $HOME/.venv/qiskit/bin/activate
 
 # Core SDK plus plotting support
-uv pip install "qiskit[visualization]==2.5.2"
+pip install "qiskit[visualization]==2.5.2"
 
 # Add only when needed
-uv pip install "qiskit-ibm-runtime==0.50.0"
-uv pip install "qiskit-aer==0.17.2"
+pip install "qiskit-ibm-runtime==0.50.0"
+pip install "qiskit-aer==0.17.2"
 ```
 
 Do not install `qiskit-terra`; it was superseded by the `qiskit` distribution. Qiskit Runtime, Aer, Nature, Machine Learning, Optimization, and Algorithms are separate distributions.

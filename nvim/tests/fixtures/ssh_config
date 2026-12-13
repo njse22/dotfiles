@@ -1,0 +1,19 @@
+Include config.d/*
+# comentario
+Host web01
+  HostName 127.0.0.1
+  User deploy
+  Port 2201
+  IdentityFile ~/.ssh/vpn_key
+
+Host bastion
+  HostName 127.0.0.1
+  Port 2202
+
+Host db01
+  HostName 127.0.0.1
+  User admin
+  ProxyJump bastion
+
+Host *.internal
+  User ignored

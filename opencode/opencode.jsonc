@@ -47,7 +47,7 @@
 			"name": "Llama.cpp (local)",
 			"package": "aisdk:@ai-sdk/openai-compatible",
 			"settings": {
-				"baseURL": "http://localhost:8080/v1"
+				"baseURL": "http://{env:IP_LOCAL_SERVER}:8080/v1"
 			},
 			"models": {
 				"Gemma-4-E4B": {

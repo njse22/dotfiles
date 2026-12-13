@@ -1,0 +1,1 @@
+require("mochi-ssh").setup()

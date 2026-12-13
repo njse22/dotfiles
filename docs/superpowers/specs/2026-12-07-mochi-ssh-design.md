@@ -71,7 +71,7 @@ mismo. La UI no puede bloquear Neovim: todo lo que toca red es asíncrono.
 nvim/lua/mochi-ssh/init.lua            -- API pública, :MochiSSH, toggle(), setup()
 nvim/lua/mochi-ssh/config_parser.lua   -- ssh_config + inventarios -> lista de hosts
 nvim/lua/mochi-ssh/health_check.lua    -- TCP async, tmux, túneles
-nvim/lua/mochi-ssh/tunnels.lua         -- alta/baja de túneles y PIDs (fase 2)
+nvim/lua/mochi-ssh/tunnels.lua         -- alta/baja de túneles y PIDs
 nvim/lua/mochi-ssh/ui.lua              -- ventana, vista, señales, teclas
 nvim/plugin/mochi-ssh.lua              -- require("mochi-ssh").setup()
 ```
@@ -226,7 +226,7 @@ líneas `clave=valor` (`uptime`, `load`, `mem_used mem_total`, `disk_used
 disk_total`, `docker`, `zabbix`), sin depender de `python` ni de `ansible`. Un
 host `proxy` sí admite telemetría (el túnel lo arma ssh).
 
-### Túneles en la fase 1
+### Túneles
 
 `tunnels.lua` entra completo en la fase 1 para **leer**: parseo del state file,
 descarte de PIDs muertos, conteo del header y badges `tun`. No crea ni mata
@@ -255,24 +255,25 @@ no se interpreta: si existe, se muestra en el inspector como texto y nada más.
 - **Editar config**: `vim.cmd.edit(file)` + cursor en `line`; si el host vino
   solo del inventario, abre ese archivo en su línea.
 
-### Acciones, fase 2 (diseñada, fuera de esta entrega)
+### Acciones, fase 2 (implementada)
 
-- **Túneles `f`**: sub-modal absoluto dentro de la vista, con los túneles
-  activos y su botón `[ Matar Túnel ]`, más un formulario para `-L
-  puerto_local:destino:puerto` o `-D puerto` (SOCKS5). Se lanza
-  `ssh -N -o ExitOnForwardFailure=yes ...`, sin `-f`, con `vim.system` y
-  `obj.pid`; el PID, el host y el spec van al state file. Baja con
-  `uv.kill(pid, 15)`, verificando antes que el PID siga vivo.
-- **SFTP `s`**: `:edit scp://<alias>/` con `netrw` (funciona si el puerto sale
-  del ssh config); `rsync -av --progress -e "ssh -p <puerto>" <archivo>
-  <user>@<host>:<destino>` en un split terminal como alternativa.
-  Límite conocido: `scp://` de netrw no lleva puerto, así que un host con
-  puerto distinto de 22 requiere alias en ssh config; se documenta en el
-  código con `shortcut:`.
-- **Broadcast `x`**: input flotante con el comando; se ejecuta en el host
-  seleccionado o en los marcados con `<Space>` (máximo 4 en paralelo) y la
-  salida limpia se vuelca a un buffer scratch de solo lectura, una sección por
-  host.
+- **Túneles `f`**: sub-modal dentro de la misma vista con los túneles vivos y
+  un botón `[ Matar ]` por fila, un selector `[L] Local` / `[D] SOCKS5` y un
+  input para el spec (`8080:localhost:80` o `1080`). Se lanza
+  `ssh -N -o ExitOnForwardFailure=yes -o BatchMode=yes`, sin `-f`, con
+  `vim.system`; el PID, el host y el spec van al state file. Baja con
+  `uv.kill(pid, 15)` tras validar el PID. El spec se valida antes de lanzar.
+- **SFTP `s`**: `:edit scp://<alias>/` con `netrw`; para un host solo de
+  inventario, `scp://usuario@host/`. Límite conocido: `scp://` de netrw no
+  lleva puerto, así que un host con puerto distinto de 22 necesita alias en ssh
+  config; queda documentado con `shortcut:`.
+- **Broadcast `x`**: input en el sub-modal; se ejecuta en el host seleccionado
+  o en los marcados con `<Space>` (máximo 4 en paralelo) y la salida limpia se
+  vuelca a un buffer `mochi-ssh://broadcast`, una sección por host. Al enviar,
+  el panel se cierra y queda el buffer de salida.
+- **Marcas `<Space>`**: alternan el host bajo la selección; el header muestra
+  `✓ N` y la fila marcada lleva `✓` en verde. Sin marcas, `x` usa el host
+  seleccionado.
 
 ### Verificación
 
@@ -284,7 +285,7 @@ no se interpreta: si existe, se muestra en el inspector como texto y nada más.
   ahí.
 - `Mochi.devkit.check()`: dump a 100×30 y 80×24 (bordes, alineación,
   truncado, sin líneas fuera de la ventana), `feed` de cada tecla (`j`, `k`,
-  `<Tab>`, `i`, `c`, `e`, `?`, `q`), `leaks()` en cero después de cerrar, y
+  `<Tab>`, `<Space>`, `i`, `c`, `e`, `f`, `x`, `?`, `q`), `leaks()` en cero después de cerrar, y
   errores de `render` como fallo. Un `screenshot` PNG de la pantalla principal
   y del modal de ayuda al final.
 - El parser tiene su propio assert-based self-check en el mismo script
